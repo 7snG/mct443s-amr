@@ -23,6 +23,7 @@ setup(
     entry_points={
         'console_scripts': [
             'controller_node = amr_control.controller_node:main',
+            'run_monitor = amr_control.run_monitor_node:main',
         ],
     },
 )

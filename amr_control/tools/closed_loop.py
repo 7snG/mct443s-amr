@@ -41,6 +41,9 @@ ap.add_argument('--tend', type=float, default=150.0)
 ap.add_argument('--vref', type=float, default=None)
 ap.add_argument('--vchange', type=float, default=None)
 ap.add_argument('--finish', type=float, default=None)
+ap.add_argument('--vmax', type=float, default=None)
+ap.add_argument('--trace', default=None, help='write the path (30 Hz) to this CSV file')
+ap.add_argument('--wheelmax', type=float, default=None)
 ap.add_argument('--debug', action='store_true', help='print a line every 0.5 s')
 a = ap.parse_args()
 
@@ -125,6 +128,8 @@ extra = {}
 if a.vref is not None: extra['v_ref'] = a.vref
 if a.vchange is not None: extra['v_change'] = a.vchange
 if a.finish is not None: extra['finish_distance'] = a.finish
+if a.vmax is not None: extra['v_max'] = a.vmax
+if a.wheelmax is not None: extra['wheel_max'] = a.wheelmax
 ctl = Controller(mode=MODE, start_lane='right', cam_latency=a.latency, **extra)
 x, y, th = 0.2, y0, a.yaw0
 v = w = 0.0
@@ -135,6 +140,7 @@ queue = []                 # (deliver_time, kind, data)
 next_cam = next_lidar = next_odom = next_ctl = 0.0
 yaw_noise = 0.0
 trace = []
+full = []
 min_clear = {i: 9.0 for i in range(len(BOXES))}
 touch = {l: 0.0 for l in LINES}
 t_finish = None
@@ -208,6 +214,8 @@ while t < T_END:
         t_finish = t
     if int(t / 0.1) != int((t - DT) / 0.1):
         trace.append((t, x, y, th, ctl.state))
+    if a.trace and int(t * 30) != int((t - DT) * 30):
+        full.append((t, x - 0.2, y - y0, th, v, ctl.state))
     if a.debug and int(t / 0.2) != int((t - DT) / 0.2):
         print('t=%5.1f x=%5.2f y=%+.3f yaw=%+.3f | %-6s e_y=%+.3f psi_est=%+.3f v=%.3f w=%+.3f vc=%.3f wc=%+.3f L=%s s=%s' % (
             t, x, y, th, ctl.state, ctl.e_y, ctl.psi, v, w, vc, wc,
@@ -217,6 +225,10 @@ while t < T_END:
     t += DT
 
 # ---------------------------------------------------------------- report
+if a.trace:
+    with open(a.trace, 'w') as fh:
+        for row in full:
+            fh.write('%.4f,%.5f,%.5f,%.5f,%.4f,%s\n' % row)
 print('task %d, start y=%.2f yaw=%.2f' % (a.task, y0, a.yaw0))
 if not a.quiet:
     for (tt, msg) in ctl.log:
