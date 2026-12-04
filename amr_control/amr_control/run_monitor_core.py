@@ -22,7 +22,7 @@ def _lin(a, b, n):
 
 BODY = [(x, y) for x in _lin(-0.102, 0.038, 8) for y in (-0.09, 0.09)] + \
        [(x, y) for x in (-0.102, 0.038) for y in _lin(-0.09, 0.09, 8)]
-WHEEL = {s: [(x, s * 0.08 + dy) for x in _lin(-0.033, 0.033, 5) for dy in (-0.009, 0.0, 0.009)] for s in (-1, 1)}
+WHEEL = {s: [(x, s * 0.084 + dy) for x in _lin(-0.0325, 0.0325, 5) for dy in (-0.009, 0.0, 0.009)] for s in (-1, 1)}
 
 
 def _world(pts, x, y, th):

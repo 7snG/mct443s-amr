@@ -165,7 +165,7 @@
     <link name="wheel_left_link">
 
       <inertial>
-        <pose>0 0.08 0.023 -1.57 0 0</pose>
+        <pose>0 0.084 0.0225 -1.57 0 0</pose>
         <inertia>
           <ixx>1.8158194e-03</ixx>
           <ixy>-9.3392e-12</ixy>
@@ -178,10 +178,10 @@
       </inertial>
 
       <collision name="wheel_left_collision">
-        <pose>0 0.08 0.023 -1.57 0 0</pose>
+        <pose>0 0.084 0.0225 -1.57 0 0</pose>
         <geometry>
           <cylinder>
-            <radius>0.033</radius>
+            <radius>0.0325</radius>
             <length>0.018</length>
           </cylinder>
         </geometry>
@@ -210,7 +210,7 @@
       </collision>
 
       <visual name="wheel_left_visual">
-        <pose>0 0.08 0.023 0 0 0</pose>
+        <pose>0 0.084 0.0225 0 0 0</pose>
         <geometry>
           <mesh>
             <uri>model://turtlebot3_common/meshes/wheels/left_tire.stl</uri>
@@ -227,7 +227,7 @@
     <link name="wheel_right_link">
 
       <inertial>
-        <pose>0.0 -0.08 0.023 -1.57 0 0</pose>
+        <pose>0.0 -0.084 0.0225 -1.57 0 0</pose>
         <inertia>
           <ixx>1.8158194e-03</ixx>
           <ixy>-9.3392e-12</ixy>
@@ -240,10 +240,10 @@
       </inertial>
 
       <collision name="wheel_right_collision">
-        <pose>0.0 -0.08 0.023 -1.57 0 0</pose>
+        <pose>0.0 -0.084 0.0225 -1.57 0 0</pose>
         <geometry>
           <cylinder>
-            <radius>0.033</radius>
+            <radius>0.0325</radius>
             <length>0.018</length>
           </cylinder>
         </geometry>
@@ -272,7 +272,7 @@
       </collision>
 
       <visual name="wheel_right_visual">
-        <pose>0.0 -0.08 0.023 0 0 0</pose>
+        <pose>0.0 -0.084 0.0225 0 0 0</pose>
         <geometry>
           <mesh>
             <uri>model://turtlebot3_common/meshes/wheels/right_tire.stl</uri>
@@ -367,7 +367,7 @@
     <joint name="wheel_left_joint" type="revolute">
       <parent>base_link</parent>
       <child>wheel_left_link</child>
-      <pose>0.0 0.08 0.023 -1.57 0 0</pose>
+      <pose>0.0 0.084 0.0225 -1.57 0 0</pose>
       <axis>
         <xyz>0 0 1</xyz>
         <limit>
@@ -379,7 +379,7 @@
     <joint name="wheel_right_joint" type="revolute">
       <parent>base_link</parent>
       <child>wheel_right_link</child>
-      <pose>0.0 -0.08 0.023 -1.57 0 0</pose>
+      <pose>0.0 -0.084 0.0225 -1.57 0 0</pose>
       <axis>
         <xyz>0 0 1</xyz>
         <limit>
@@ -428,8 +428,8 @@
       <right_joint>wheel_right_joint</right_joint>
 
       <!-- kinematics -->
-      <wheel_separation>0.160</wheel_separation>
-      <wheel_radius>0.033</wheel_radius>
+      <wheel_separation>0.168</wheel_separation>
+      <wheel_radius>0.0325</wheel_radius>
 
       <!-- limits -->
       <max_linear_acceleration>1.0</max_linear_acceleration>
